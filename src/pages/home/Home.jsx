@@ -4,6 +4,8 @@ import BestSellersSection from '../../components/bestSellersSection/BestSellersS
 import InnerCircleSection from '../../components/innerCircleSection/InnerCircleSection';
 import LimitedEditionSection from '../../components/limitedEditionSection/LimitedEditionSection';
 import ProductsSection from '../../components/productSection/ProductSection';
+import LuminaExperience from '../../components/luminaExperience/LuminaExperience';
+import SocialMosaic from '../../components/socialMosaic/SocialMosaic';
 
 
 export default function Home() {
@@ -15,8 +17,9 @@ export default function Home() {
       <InnerCircleSection/>
       <LimitedEditionSection/>
       <ProductsSection />
-
-
+      <LuminaExperience />
+      <SocialMosaic />
+      
     </>
   );
 }
