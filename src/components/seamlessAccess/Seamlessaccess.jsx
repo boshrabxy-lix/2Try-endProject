@@ -12,7 +12,7 @@ export default function Seamlessaccess() {
       const gradientBackground = `linear-gradient(90deg, ${theme.palette.secondary.main} 0%, #F1A9D6 100%)`;
     return (
         <>
-            <Box component="section" sx={{ bgcolor: 'background.paper', py: { xs: 6, md: 14 },
+            <Box component="section" sx={{ bgcolor: 'background.paper', py: { xs: 6, md: 12 },
             background: (theme) =>
                 theme.palette.mode === 'light'
                     ? `
