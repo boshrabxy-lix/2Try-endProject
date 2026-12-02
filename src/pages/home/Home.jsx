@@ -6,6 +6,7 @@ import LimitedEditionSection from '../../components/limitedEditionSection/Limite
 import ProductsSection from '../../components/productSection/ProductSection';
 import LuminaExperience from '../../components/luminaExperience/LuminaExperience';
 import SocialMosaic from '../../components/socialMosaic/SocialMosaic';
+import Seamlessaccess from '../../components/seamlessAccess/Seamlessaccess';
 
 
 export default function Home() {
@@ -19,7 +20,7 @@ export default function Home() {
       <ProductsSection />
       <LuminaExperience />
       <SocialMosaic />
-      
+      <Seamlessaccess />
     </>
   );
 }

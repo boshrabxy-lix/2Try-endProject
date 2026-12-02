@@ -59,7 +59,6 @@ export default function SocialMosaic() {
                     </Box>
                 </Container>
             </Box>
-            );
         </>
 
     )
