@@ -7,6 +7,8 @@ import ProductsSection from '../../components/productSection/ProductSection';
 import LuminaExperience from '../../components/luminaExperience/LuminaExperience';
 import SocialMosaic from '../../components/socialMosaic/SocialMosaic';
 import Seamlessaccess from '../../components/seamlessAccess/Seamlessaccess';
+import CoutureEditorial from '../../components/coutureEditorial/CoutureEditorial';
+import BespokeConciergeHeritag from '../../components/bespokeConcierge&Heritag/BespokeConciergeHeritag';
 
 
 export default function Home() {
@@ -21,6 +23,10 @@ export default function Home() {
       <LuminaExperience />
       <SocialMosaic />
       <Seamlessaccess />
+      <CoutureEditorial />
+      <BespokeConciergeHeritag />
+
+      
     </>
   );
 }
