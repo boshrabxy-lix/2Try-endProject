@@ -31,14 +31,15 @@ export default function Cart() {
     updateItem({ productId, count: action === '-' ? item.count - 1 : item.count + 1 });
   };
 
-  const emptyAlert = () =>
+  const emptyAlert = () => {
     Swal.fire({
       title: t('Cart is Empty!'),
       text: t('Cart Is Already Empty!'),
       icon: 'warning',
       confirmButtonColor: theme.palette.primary.dark,
       confirmButtonText: t('Close'),
-    });
+    })
+  };
 
   const handleRemove = (item) => {
     Swal.fire({

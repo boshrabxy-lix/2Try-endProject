@@ -36,7 +36,7 @@ export default function InnerCircleSection() {
                         }} >
 
                             <Box
-                                component="img" alt={t('The Lumina Inner Circle')}
+                                component="img" alt={t('The KASHOP Inner Circle')}
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7KxgnXh0rfInZquyWwwRf_ayBPSjSOBqdmDFzjMadlZOxxJ29RYzXKm3pR_2C5c3dKTtkBcXAGaR7-NgoA9aIoAgdGCk8w8Zwp_1HU9ns1OTr99-NTyQxxyJ19N_NFj_FxNEk5l6G4lPeUgluVhvil6fZYsLnfq_XCDMxSVDupLcTTVZGPpRmjWEM5ezwTC6Y5X7dJyMbB6Ay4WgNXDhh38hA15Va6HdsWLMpxPM6VFGZcATvB-d1KlZCYHDNMj42XZdwb4-M_g"
                                 sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                             />
@@ -49,7 +49,7 @@ export default function InnerCircleSection() {
                         > {t('Membership Privilege')} </Typography>
                         <Typography component="h2" variant="h3"
                             sx={{ fontWeight: 700, fontSize: { xs: 30, md: 40 }, lineHeight: 1.2, mb: 3 }}
-                        > {t('The Lumina Inner Circle')} </Typography>
+                        > {t('The KASHOP Inner Circle')} </Typography>
 
                         <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 2, mb: 4, maxWidth: 520 }}>
                             {t('Join our exclusive loyalty program to unlock a world of bespoke services, early access to new collections, and private seasonal previews curated just for you.')}

@@ -11,11 +11,11 @@ export default function useClearCart() {
             queryClient.invalidateQueries(
                 { queryKey: ['carts'] },
                  Swal.fire({
-                    title: 'Cart Cleared Succesfuly ',
-                    text: "Cart Cleared Succesfuly",
+                    title: t('Cart Cleared Successfully'),
+                    text: t('Cart Cleared Successfully'),
                     icon: 'success',
                     showCancelButton: true,
-                    confirmButtonText: 'OKAY'
+                    confirmButtonText: t('Okay')
                 })
             )
         }

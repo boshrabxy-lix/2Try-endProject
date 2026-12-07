@@ -12,7 +12,7 @@ export default function BestSellersSection() {
             image: "https://lh3.googleusercontent.com/aida-public/AB6AXuA7DYl5lk7GjUKtuusOfSmCRNOBu7vgyjCsUzVrUXhvJv1REYIHQrxVVYcEWYgcrLjBpV3Fus6hSrSLScGE8x06YQeTTdVKA-YBtBiMB42XWZlwrQ4VM_N6a5cTQTJPgQOcL_S7TFgcybHZL715NomdcTzMfLMoYhcL8v5cbLo1xuVWe6Vivu8DoThb0yVurN-C5hDcgyCFdeglHWgLx3VWzuigCr3RHZFc-9xFLXT1zMl4f1LU_ebbgfGERv1SIpq4jbIESkoV8Q",
         },
         {
-            id: 2, title: t('Lumina Vision II'), price: 650, Layers: false,
+            id: 2, title: t('KASHOP Vision II'), price: 650, Layers: false,
             image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCmyUVNlu7RtUhcd6sWe6vo7OLt9Y7zOMYbYftxRBNSN5Yk5fqL4I2-aydNRnK1cQ6a-ayun-ljkAeDl9xF_IbazNO1RUEocUeGxkNZEAvseOk1ehOnzcZi6zrgchfOHVMhCBWdawf1glQFkCRYzGAa9VEbWmAlNvfQQdixAkrPJf8fuE9JAxahjIANyfA3i3NCR0i_bxRZ0Br-oVgjbdfqhcvanbovJKa2nglYuAix_kvHNHJcbVc3-_MZCs08Wq52XE2u2WuLqA",
         },
     ];
@@ -20,7 +20,7 @@ export default function BestSellersSection() {
         <Box sx={{ py: { xs: 3, md: 6 }, mt: { xs: 3, md: 6 }, mb: { xs: 4, md: 8 }, backgroundColor: "background.default" }}>
             <Container maxWidth="lg">
                 <Box sx={{ mb: 5 }}>
-                    <Typography variant="h4" sx={{ fontWeight: 500 }}> {t('The Lumina Icons')} </Typography>
+                    <Typography variant="h4" sx={{ fontWeight: 500 }}> {t('The KASHOP Icons')} </Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.5 }}> {t('Our most coveted pieces, chosen by the discerning.')}</Typography>
                 </Box>
 

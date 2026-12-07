@@ -1,10 +1,11 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import React from 'react'
 import authAxiosInstance from './../api/authAxiosInstance'
 import Swal from 'sweetalert2';
+import { useTranslation } from 'react-i18next';
 
 export default function useAddToCart() {
   const queryClient = useQueryClient();
+const {t}= useTranslation();
 
   return useMutation({
     mutationFn: async (values) => {
@@ -15,9 +16,9 @@ export default function useAddToCart() {
     }, onSuccess: () => {
       Swal.fire({
         icon: 'success',
-        title: 'The Products Added To Cart Successfully',
-        text: 'Added Successfully',
-        confirmButtonText: 'Okay'
+        title: t('The Products Added To Cart Successfully'),
+        text: t('Added Successfully'),
+        confirmButtonText: t('Okay')
       })
 
       queryClient.invalidateQueries(
