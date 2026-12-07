@@ -17,6 +17,13 @@ import Checkout from "./pages/cart/Checkout";
 import CheckCart from "./pages/cart/CheckCart";
 import ProtectedRouter from "../ProtectedRouter";
 import Review from "./pages/cart/Review";
+import Profile from "./pages/profile/Profile";
+import ProfileInfo from "./pages/profile/ProfileInfo";
+import ProfileOrders from "./pages/profile/ProfileOrders";
+import SettingPage from "./pages/settingPage/SettingPage";
+import PUserInfo from "./pages/profile/PUserInfo";
+import TrackingOrder from "./pages/profile/TrackingOrder";
+import Wishlist from "./pages/profile/Wishlist";
 
 const router = createBrowserRouter([
   {
@@ -78,31 +85,38 @@ const router = createBrowserRouter([
         path: "Products/:id",
         element: <ProductDetails />
       },
-      //  {
-      //   path: "profile",
-      //   element:
-      //     <ProtectedRouter>
-      //       <Profile />
-      //     </ProtectedRouter>,
-      //   children: [
-      //     {
-      //       index: true,
-      //       element: <ProfileInfo />
-      //     },
-      //     {
-      //       path: "orders",
-      //       element: <ProfileOrders />
-      //     },
-      //     {
-      //       path: "settings",
-      //       element: <SettingPage />
-      //     },
-      //      {
-      //       path: "UserInfo",
-      //       element: <PUserInfo />
-      //     },
-      //   ]
-      // },
+       {
+        path: "profile",
+        element:
+          <ProtectedRouter>
+            <Profile />
+          </ProtectedRouter>,
+        children: [
+          {
+            index: true,
+            element: <ProfileInfo />
+          },
+          {
+            path: "orders",
+            element: <ProfileOrders />
+          },
+          {
+            path: "settings",
+            element: <SettingPage />
+          },
+           {
+            path: "UserInfo",
+            element: <PUserInfo />
+          }, 
+          {
+            path: "tracking",
+            element: <TrackingOrder />
+          }, {
+            path: "wishlist",
+            element: <Wishlist />
+          },
+        ]
+      },
     ]
   }
   , {
