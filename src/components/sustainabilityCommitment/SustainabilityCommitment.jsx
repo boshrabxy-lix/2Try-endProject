@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Container, Stack, Typography, Paper, useTheme, Grid, } from '@mui/material';
+import { Box, Container, Typography, useTheme, Grid, } from '@mui/material';
 import DiamondRoundedIcon from '@mui/icons-material/DiamondRounded';
 import AllInclusiveRoundedIcon from '@mui/icons-material/AllInclusiveRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';

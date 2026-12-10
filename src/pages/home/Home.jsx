@@ -10,6 +10,7 @@ import Seamlessaccess from '../../components/seamlessAccess/Seamlessaccess';
 import CoutureEditorial from '../../components/coutureEditorial/CoutureEditorial';
 import BespokeConciergeHeritag from '../../components/bespokeConcierge&Heritag/BespokeConciergeHeritag';
 import SustainabilityCommitment from '../../components/sustainabilityCommitment/SustainabilityCommitment';
+import ArchitecturalSanctuaries from '../../components/architecturalSanctuaries/ArchitecturalSanctuaries';
 
 
 export default function Home() {
@@ -18,16 +19,16 @@ export default function Home() {
       <Hero />
       <CategorySection />
       <BestSellersSection />
-      <InnerCircleSection/>
-      <LimitedEditionSection/>
+      <InnerCircleSection />
+      <LimitedEditionSection />
       <ProductsSection />
       <LuminaExperience />
       <SocialMosaic />
       <Seamlessaccess />
       <CoutureEditorial />
       <BespokeConciergeHeritag />
+      <ArchitecturalSanctuaries />
       <SustainabilityCommitment />
-  
     </>
   );
 }
