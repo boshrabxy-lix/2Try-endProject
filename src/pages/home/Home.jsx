@@ -9,6 +9,7 @@ import SocialMosaic from '../../components/socialMosaic/SocialMosaic';
 import Seamlessaccess from '../../components/seamlessAccess/Seamlessaccess';
 import CoutureEditorial from '../../components/coutureEditorial/CoutureEditorial';
 import BespokeConciergeHeritag from '../../components/bespokeConcierge&Heritag/BespokeConciergeHeritag';
+import SustainabilityCommitment from '../../components/sustainabilityCommitment/SustainabilityCommitment';
 
 
 export default function Home() {
@@ -25,8 +26,8 @@ export default function Home() {
       <Seamlessaccess />
       <CoutureEditorial />
       <BespokeConciergeHeritag />
-
-      
+      <SustainabilityCommitment />
+  
     </>
   );
 }
