@@ -30,7 +30,7 @@ export default function ProByCategory() {
                             </Box>
                         ) : (
                             data.response.map((product) => (
-                                <Grid item size={{ xs: 12, sm: 6, md: 2.5 }} key={product.id}>
+                                <Grid item size={{ xs: 12, sm: 6, md: 3 }} key={product.id}>
                                     <Product product={product} />
                                 </Grid>
                             ))

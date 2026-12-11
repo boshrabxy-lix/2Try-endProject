@@ -9,7 +9,7 @@ import Product from '../../ui/product/ProductUi';
 
 export default function ProductsSection() {
     const { t } = useTranslation();
-    const { data, isError, isLoading, error } = useProducts(8);
+    const { data, isError, isLoading, error } = useProducts(4);
     if (isLoading) return <Loader />
     if (isError) return <Alert variant="outlined" severity="error">{error?.message || t('Something went wrong')}</Alert>
 
