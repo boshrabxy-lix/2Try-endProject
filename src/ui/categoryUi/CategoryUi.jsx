@@ -39,7 +39,7 @@ export default function CategoryUi({ category, index }) {
                         },
                     }}
                 >
-                    <Box component="img" className="circle" src={image}
+                    <Box component="img" className="circle" src={category.image}
                        alt={category.name} loading="lazy"
                         sx={{
                             display: 'block', width: { xs: 140, sm: 170, md: 192 }, borderRadius: '50%', border: '6px solid', borderColor: 'transparent',
