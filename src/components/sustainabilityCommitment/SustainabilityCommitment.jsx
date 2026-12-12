@@ -75,7 +75,7 @@ export default function SustainabilityCommitment() {
 
                 <Grid container spacing={3}  >
                     {accents.map(({ Icon, iconColor, chipBg, titleEn, titleAr, body }) => (
-                        <Grid Item size={{ xs: 12, sm: 6, md: 3 }} sx={{ mb: { xs: 3, sm: 5, md: 7, } }}>
+                        <Grid item size={{ xs: 12, sm: 6, md: 3 }} sx={{ mb: { xs: 3, sm: 5, md: 7, } }}>
                             <Box key={titleEn} sx={{
                                 p: 5, borderRadius: 7,
                                 boxShadow: '0 20px 45px rgba(0, 96, 115, 0.28)', bgcolor: (theme.palette.mode === 'dark' ? (theme) => '#0000009c' : "#fff"),

@@ -15,6 +15,7 @@ import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined
 import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import ProductTabs from './ProductTabs';
+import MaterialAnatomySection from '../../components/materialAnatomySection/MaterialAnatomySection';
 
 export default function ProductDetails() {
   const { t } = useTranslation();
@@ -215,6 +216,7 @@ export default function ProductDetails() {
         </Grid>
 
         <ProductTabs product={product} onWriteReview={handleOpen} />
+        <MaterialAnatomySection />
       </Container>
     </Box>
   );

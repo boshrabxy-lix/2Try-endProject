@@ -5,7 +5,7 @@ import Loader from '../loader/Loader';
 import { useTranslation } from 'react-i18next';
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
-export default function FilterSlide({ categories = [],isLoading, error, isError , currentCategory, onCategoryChange, onApply }) {
+export default function FilterSlide({ categories = [], isLoading, error, isError, currentCategory, onCategoryChange, onApply }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const [colors, setColors] = useState([]);
@@ -37,6 +37,8 @@ export default function FilterSlide({ categories = [],isLoading, error, isError 
     { id: 'sage', color: '#A8BCB5' },
   ];
   const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+  const FILTER_PANEL_BG = '#b3d9e736';
+  const FILTER_FIELD_BORDER = '#b7dbe4b0';
 
   const labelStyle = {
     fontSize: '11px',
@@ -50,10 +52,11 @@ export default function FilterSlide({ categories = [],isLoading, error, isError 
   const inputStyle = {
     '& .MuiOutlinedInput-root': {
       borderRadius: '10px',
-      bgcolor: 'background.paper',
+      bgcolor: FILTER_PANEL_BG,
       color: 'text.primary',
       fontSize: '14px',
-      '& fieldset': { borderColor: 'background.default', borderWidth: '1.5px' },
+      py: .8,
+      '& fieldset': { borderColor: FILTER_FIELD_BORDER, borderWidth: '1.5px' },
       '&:hover fieldset': { borderColor: 'info.main' },
       '&.Mui-focused fieldset': { borderColor: 'primary.dark' },
     },
@@ -62,17 +65,18 @@ export default function FilterSlide({ categories = [],isLoading, error, isError 
 
   const selectStyle = {
     borderRadius: '10px',
-    bgcolor: 'background.paper',
+    bgcolor: FILTER_PANEL_BG,
     color: 'text.primary',
     fontSize: '14px',
-    '& .MuiOutlinedInput-notchedOutline': { borderColor: 'background.default', borderWidth: '1.5px' },
+    py: .5,
+    '& .MuiOutlinedInput-notchedOutline': { borderColor: FILTER_FIELD_BORDER, borderWidth: '1.5px' },
     '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'info.main' },
     '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: 'primary.dark' },
     '& .MuiSelect-icon': { color: 'text.primary' },
   };
   if (isLoading) return <Loader />
   if (isError) return <Alert variant="outlined" severity="error">{error?.message || t('Something went wrong')}</Alert>
-  
+
   return (
     <>
       <Box>
@@ -83,7 +87,7 @@ export default function FilterSlide({ categories = [],isLoading, error, isError 
             <Divider sx={{ flex: 1, borderColor: 'background.default', borderBottomWidth: 2 }} />
           </Box>
           <Stack spacing={2.5}>
-            <Stack direction="row" spacing={1.5}>
+            <Stack direction="row" spacing={2}>
               <TextField
                 type="number"
                 placeholder={t('Min Price')}
