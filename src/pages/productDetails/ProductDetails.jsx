@@ -16,6 +16,8 @@ import VerifiedOutlinedIcon from '@mui/icons-material/VerifiedOutlined';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import ProductTabs from './ProductTabs';
 import MaterialAnatomySection from '../../components/materialAnatomySection/MaterialAnatomySection';
+import UnboxingExperience from '../../components/unboxingExperience/UnboxingExperience';
+import AtelierFitSilhouette from '../../components/atelierFitSilhouette/AtelierFitSilhouette';
 
 export default function ProductDetails() {
   const { t } = useTranslation();
@@ -217,6 +219,8 @@ export default function ProductDetails() {
 
         <ProductTabs product={product} onWriteReview={handleOpen} />
         <MaterialAnatomySection />
+        <UnboxingExperience />
+        <AtelierFitSilhouette />
       </Container>
     </Box>
   );
