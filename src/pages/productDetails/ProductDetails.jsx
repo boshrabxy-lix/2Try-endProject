@@ -18,6 +18,7 @@ import ProductTabs from './ProductTabs';
 import MaterialAnatomySection from '../../components/materialAnatomySection/MaterialAnatomySection';
 import UnboxingExperience from '../../components/unboxingExperience/UnboxingExperience';
 import AtelierFitSilhouette from '../../components/atelierFitSilhouette/AtelierFitSilhouette';
+import ArtisanalTraceabilitySection from '../../components/artisanalTraceabilitySection/ArtisanalTraceabilitySection';
 
 export default function ProductDetails() {
   const { t } = useTranslation();
@@ -221,6 +222,8 @@ export default function ProductDetails() {
         <MaterialAnatomySection />
         <UnboxingExperience />
         <AtelierFitSilhouette />
+        <ArtisanalTraceabilitySection />
+
       </Container>
     </Box>
   );
