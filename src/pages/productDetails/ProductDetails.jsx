@@ -19,6 +19,7 @@ import MaterialAnatomySection from '../../components/materialAnatomySection/Mate
 import UnboxingExperience from '../../components/unboxingExperience/UnboxingExperience';
 import AtelierFitSilhouette from '../../components/atelierFitSilhouette/AtelierFitSilhouette';
 import ArtisanalTraceabilitySection from '../../components/artisanalTraceabilitySection/ArtisanalTraceabilitySection';
+import MilaneseAtelierSection from '../../components/milaneseAtelierSection/MilaneseAtelierSection';
 
 export default function ProductDetails() {
   const { t } = useTranslation();
@@ -223,6 +224,7 @@ export default function ProductDetails() {
         <UnboxingExperience />
         <AtelierFitSilhouette />
         <ArtisanalTraceabilitySection />
+        <MilaneseAtelierSection />
 
       </Container>
     </Box>
