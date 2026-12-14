@@ -20,6 +20,7 @@ import UnboxingExperience from '../../components/unboxingExperience/UnboxingExpe
 import AtelierFitSilhouette from '../../components/atelierFitSilhouette/AtelierFitSilhouette';
 import ArtisanalTraceabilitySection from '../../components/artisanalTraceabilitySection/ArtisanalTraceabilitySection';
 import MilaneseAtelierSection from '../../components/milaneseAtelierSection/MilaneseAtelierSection';
+import CompleteTheLook from '../../components/completeTheLook/CompleteTheLook';
 
 export default function ProductDetails() {
   const { t } = useTranslation();
@@ -225,6 +226,8 @@ export default function ProductDetails() {
         <AtelierFitSilhouette />
         <ArtisanalTraceabilitySection />
         <MilaneseAtelierSection />
+        
+        <CompleteTheLook />
 
       </Container>
     </Box>
