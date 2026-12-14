@@ -1,4 +1,4 @@
-import { Box, useTheme, Chip, Grid, Stack, Typography } from '@mui/material';
+import { Box, useTheme, Chip, Grid, Typography } from '@mui/material';
 import WavesOutlinedIcon from '@mui/icons-material/WavesOutlined';
 import SpaOutlinedIcon from '@mui/icons-material/SpaOutlined';
 import DiamondOutlinedIcon from '@mui/icons-material/DiamondOutlined';
