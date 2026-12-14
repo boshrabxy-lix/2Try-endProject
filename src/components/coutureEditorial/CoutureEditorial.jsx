@@ -50,20 +50,20 @@ export default function CoutureEditorial() {
                     </Box>
                 </Box>
 
-                <Box sx={{ position: 'relative', borderRadius: { xs: 3, md: 4 }, overflow: 'hidden', boxShadow: '0 20px 60px rgba(17, 38, 46, 0.18)', }} >
+                <Box sx={{ position: 'relative', borderRadius: { xs: 3, md: 4 }, boxShadow: '0 20px 60px rgba(17, 38, 46, 0.18)', }} >
                     <Box component="img" src={imageSrc} alt={imageAlt} sx={{ width: '100%', display: 'block', aspectRatio: { xs: '3 / 4', sm: '16 / 9', md: '21 / 9' }, objectFit: 'cover', }} />
 
                     <Stack
                         direction={{ xs: 'column', md: 'row' }}
                         sx={{ position: 'absolute', left: 0, right: 0, bottom: 0, gap: 1.5, alignItems: { xs: 'stretch', md: 'center' }, p: { xs: 1.5, md: 3 }, justifyContent: "space-between" }}
                     >
-                        <Stack direction={{ xs: 'column', sm: 'row' }} gap={1} >
+                        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} >
                             {badges.map(({ Icon, label }) => (
-                                <Stack key={label} direction="row"  spacing={0.75}
-                                    sx={{ px:{xs:.8,md: 1.5}, py: 0.75, borderRadius: 10,alignItems:"center", bgcolor: 'rgba(15, 23, 27, 0.45)', backdropFilter: 'blur(6px)', }}
+                                <Stack key={label} direction={{ xs: 'column', sm: 'row' }} spacing={0.75}
+                                    sx={{ px: { xs: .8, md: 1.5 }, py: 0.75, border: '.2px solid #ffffff40', borderRadius: 10, alignItems: "center", bgcolor: 'rgba(15, 23, 27, 0.45)', backdropFilter: 'blur(6px)', display: { xs: 'none', sm: 'flex' } }}
                                 >
-                                    <Icon sx={{ fontSize: {xs:'9px',md:'16px'} }} />
-                                    <Typography sx={{ fontSize: {xs:'9px',md:'16px'}, fontWeight: 500, whiteSpace: 'nowrap' }}> {label} </Typography>
+                                    <Icon sx={{ color: '#fff', fontSize: { xs: '9px', md: '16px' } }} />
+                                    <Typography sx={{ color: '#fff', fontSize: { xs: '9px', sm: '12px', sx: '16px' }, fontWeight: 500, }}> {label} </Typography>
                                 </Stack>
                             ))}
                         </Stack>
@@ -72,21 +72,21 @@ export default function CoutureEditorial() {
                             <Button endIcon={<ArrowOutwardRoundedIcon sx={{ fontSize: 16 }} />}
                                 sx={{
                                     px: 2.5, py: 1, borderRadius: 10, fontWeight: 700,
-                                   fontSize: {xs:'9px',md:'16px'}, textTransform: 'none', whiteSpace: 'nowrap', background: gradientBackground, color: '#fff',
+                                    fontSize: { xs: '9px', md: '16px' }, textTransform: 'none', whiteSpace: 'nowrap', background: gradientBackground, color: '#fff',
                                 }}
                             >
                                 {t('Explore Campaign Looks')}
                             </Button>
 
                             <Stack direction="row" spacing={1} component="Link"
-                                sx={{ px: 1, py: 0.5, borderRadius: 10, color: '#fff', textDecoration: 'none', bgcolor: 'rgba(15, 23, 27, 0.35)', backdropFilter: 'blur(6px)', alignItems: "center" }} >
+                                sx={{ px: 1.5, py: 0.5, borderRadius: 10, border: '.2px solid #ffffff93', color: '#fff', textDecoration: 'none', bgcolor: 'rgba(15, 23, 27, 0.35)', backdropFilter: 'blur(6px)', alignItems: "center" }} >
                                 <Box sx={{
-                                    width: 28, height: 28, borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.18)',
+                                    width: 28, height: 28, borderRadius: '50%',
                                     display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
                                 }} >
-                                    <PlayArrowRoundedIcon sx={{ fontSize: {xs:'9px',md:'16px'}}} />
+                                    <PlayArrowRoundedIcon sx={{ fontSize: { xs: '9px', md: '16px' } }} />
                                 </Box>
-                                <Typography sx={{ fontSize: {xs:'9px',md:'16px'}, fontWeight: 500, whiteSpace: 'nowrap' }}> وثائقي / Watch Film </Typography>
+                                <Typography sx={{ fontSize: { xs: '9px', md: '16px' }, fontWeight: 500, whiteSpace: 'nowrap' }}> وثائقي / Watch Film </Typography>
                             </Stack>
                         </Stack>
                     </Stack>
