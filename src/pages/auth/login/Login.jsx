@@ -1,5 +1,5 @@
-import { Button, Grid, TextField, Typography, Box, Link, Chip, Stack, Avatar, IconButton, InputAdornment, Divider, Container, Checkbox, FormControlLabel, } from "@mui/material";
 import React, { useState } from "react";
+import { Button, Grid, TextField, Typography, Box, Link, Chip, Stack, Avatar, IconButton, InputAdornment, Divider, Container, Checkbox, FormControlLabel, } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup"
 import useAuthStore from "../../../store/useAuthStore";
@@ -25,7 +25,7 @@ import VpnKeyOutlinedIcon from "@mui/icons-material/VpnKeyOutlined";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 
 export default function Login() {
-  const { t , i18n} = useTranslation()
+  const { t, i18n } = useTranslation()
   const theme = useTheme();
   const [ServerErrors, setServerErrors] = useState([]);
   const [showPassword, setShowPassword] = useState(false);
@@ -85,7 +85,7 @@ export default function Login() {
     bgcolor: "rgba(255,255,255,0.12)",
     backdropFilter: "blur(4px)",
   };
-  
+
   const loginForm = async (data) => {
     try {
       const response = await axios.post(
@@ -95,7 +95,7 @@ export default function Login() {
         setToken(response.data.accessToken);
         Swal.fire({
           icon: 'success',
-          title:t("You have successfully logged in"),
+          title: t("You have successfully logged in"),
           text: t("You have successfully logged in"),
           confirmButtonText: t('Okay')
         })
@@ -121,7 +121,7 @@ export default function Login() {
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, justifyContent: "space-between", mb: 1.5 }} >
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, }} >
               <Avatar sx={{ bgcolor: '#0060732d', width: 35, height: 35, fontSize: 13, boxShadow: "0 0 0 1px rgba(208,169,254,0.35), 0 30px 70px -30px rgba(74,21,75,0.35)", fontWeight: 700, color: "primary.dark", }} > KA </Avatar>
-              <Typography sx={{ fontWeight: 700, letterSpacing: 2,color:"#000" }}>
+              <Typography sx={{ fontWeight: 700, letterSpacing: 2, color: "#000" }}>
                 KASHOP
               </Typography>
 
@@ -225,7 +225,7 @@ export default function Login() {
               />
 
               <Box component="form" onSubmit={handleSubmit(loginForm)} >
-                <Typography variant="h4" sx={{ fontSize: { xs: 26, md: 32 }, fontWeight: 500, lineHeight: 1.2,color:'#000' }} > {t("Welcome Back to KASHOP")} </Typography>
+                <Typography variant="h4" sx={{ fontSize: { xs: 26, md: 32 }, fontWeight: 500, lineHeight: 1.2, color: '#000' }} > {t("Welcome Back to KASHOP")} </Typography>
                 <Typography dir="rtl" sx={{ color: "primary.dark", fontSize: 14, mt: 0.5, fontWeight: 600 }}>
                   {t("مرحباً بعودتك إلى لومينا الخاصة")}
                 </Typography>
@@ -302,9 +302,11 @@ export default function Login() {
                       }}
                     />
                   </Box>
-                  <Box> <Link component="button" type="button" sx={{ fontSize: 13, color: "secondary.dark", fontWeight: 600, textDecoration: "none" }}>
-                    {t("Forgot PassWord?")}
-                  </Link></Box>
+                  <Box>
+                    <Link component={RouterLink} to='Account/SendCode' sx={{ fontSize: 13, color: "secondary.dark", fontWeight: 600, textDecoration: "none" }}>
+                      {t("Forgot PassWord?")}
+                    </Link>
+                  </Box>
 
                   <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" }}>
                     <FormControlLabel
