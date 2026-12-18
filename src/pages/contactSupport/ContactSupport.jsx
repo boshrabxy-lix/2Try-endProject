@@ -4,6 +4,7 @@ import { Box, Container, Typography, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import ContactSection from '../../components/contactSection/ContactSection';
 import GlobalBoutiques from '../../components/globalBoutiques/GlobalBoutiques';
+import ConfidentialAtelierPortal from '../../components/confidentialAtelierPortal/ConfidentialAtelierPortal';
 
 export default function ContactSupport() {
   const { t } = useTranslation();
@@ -36,7 +37,7 @@ export default function ContactSupport() {
         </Container>
 
         <GlobalBoutiques />
-
+        <ConfidentialAtelierPortal />
 
       </Box>
     </>
