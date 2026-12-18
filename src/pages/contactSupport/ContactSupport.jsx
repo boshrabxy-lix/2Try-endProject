@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Box, Container, Typography, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import ContactSection from '../../components/contactSection/ContactSection';
+import GlobalBoutiques from '../../components/globalBoutiques/GlobalBoutiques';
 
 export default function ContactSupport() {
   const { t } = useTranslation();
@@ -32,8 +33,11 @@ export default function ContactSupport() {
           </Box>
 
           <ContactSection />
-
         </Container>
+
+        <GlobalBoutiques />
+
+
       </Box>
     </>
   )
