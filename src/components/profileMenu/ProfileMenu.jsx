@@ -9,7 +9,6 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import PersonAdd from '@mui/icons-material/PersonAdd';
 import Settings from '@mui/icons-material/Settings';
-import Logout from '@mui/icons-material/Logout';
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import useAuthStore from '../../store/useAuthStore';
 import { Link as RouterLink, useNavigate } from "react-router-dom";
@@ -42,7 +41,7 @@ export default function ProfileMenu() {
             text: 'You have been successfully logged out.',
             confirmButtonText: 'Okay'
         })
-        navigate("/auth");
+        navigate("/auth/");
     };
 
     return (
@@ -134,7 +133,7 @@ export default function ProfileMenu() {
                                 <LoginIcon fontSize="small" />
                             </ListItemIcon>
                             <Link
-                                to={"/auth"}
+                                to={"/auth/"}
                                 component={RouterLink}
                                 underline="none"
                                 sx={{

@@ -25,7 +25,8 @@ import PUserInfo from "./pages/profile/PUserInfo";
 import TrackingOrder from "./pages/profile/TrackingOrder";
 import Wishlist from "./pages/profile/Wishlist";
 import SendCodePage from "./pages/auth/SendCodePage";
-import ResetPage from "./pages/auth/ResetPage";
+import VerifyCodePage from "./pages/auth/VerifyCodePage";
+import ResetPasswordPage from "./pages/auth/ResetPasswordPage";
 
 const router = createBrowserRouter([
   {
@@ -132,14 +133,20 @@ const router = createBrowserRouter([
       {
         path: "register",
         element: <Register />,
-      }, {
+      },
+      {
         path: "Account/SendCode",
         element: <SendCodePage />
       },
       {
-        path: "Account/resetpassword",
-        element: <ResetPage />
+        path: "Account/verifyCodePage",
+        element: <VerifyCodePage />
       },
+      {
+        path: "Account/resetpassword",
+        element: <ResetPasswordPage />
+      },
+
     ]
   },
 
