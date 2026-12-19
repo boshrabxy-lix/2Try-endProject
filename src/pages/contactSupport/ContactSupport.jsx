@@ -1,11 +1,12 @@
 import React from 'react'
 import { useState } from 'react';
-import { Box, Container, Typography, useTheme } from '@mui/material';
+import { Box, Container, Typography, } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import ContactSection from '../../components/contactSection/ContactSection';
 import GlobalBoutiques from '../../components/globalBoutiques/GlobalBoutiques';
 import ConfidentialAtelierPortal from '../../components/confidentialAtelierPortal/ConfidentialAtelierPortal';
 import DirectLinesSection from '../../components/directLinesSection/DirectLinesSection';
+import ServiceLevelCommitments from '../../components/serviceLevelCommitments/ServiceLevelCommitments';
 
 export default function ContactSupport() {
   const { t } = useTranslation();
@@ -39,8 +40,9 @@ export default function ContactSupport() {
 
         <GlobalBoutiques />
         <DirectLinesSection />
+         <ServiceLevelCommitments />
         <ConfidentialAtelierPortal />
-
+       
       </Box>
     </>
   )
