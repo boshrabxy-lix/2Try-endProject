@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import ContactSection from '../../components/contactSection/ContactSection';
 import GlobalBoutiques from '../../components/globalBoutiques/GlobalBoutiques';
 import ConfidentialAtelierPortal from '../../components/confidentialAtelierPortal/ConfidentialAtelierPortal';
+import DirectLinesSection from '../../components/directLinesSection/DirectLinesSection';
 
 export default function ContactSupport() {
   const { t } = useTranslation();
@@ -37,6 +38,7 @@ export default function ContactSupport() {
         </Container>
 
         <GlobalBoutiques />
+        <DirectLinesSection />
         <ConfidentialAtelierPortal />
 
       </Box>
