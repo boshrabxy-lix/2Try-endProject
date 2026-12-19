@@ -126,7 +126,7 @@ export default function Cart() {
             <Box
               key={item.id}
               sx={{
-                bgcolor: 'background.paper', borderRadius: 4, p: { xs: 2, sm: 3 }, mb: 2, boxShadow: `0 2px 12px ${theme.palette.primary.dark}0D`, position: 'relative',
+                bgcolor: 'background.paper', borderRadius: 4, p: { xs: 2, sm: 3 ,md:4}, mb: 2, boxShadow: `0 2px 12px ${theme.palette.primary.dark}0D`, position: 'relative',
                 border: '1px solid transparent', transition: 'transform .3s ease, box-shadow .3s ease, border-color .3s ease',
                 '&:hover': {
                   transform: 'translateY(-6px)', boxShadow: `0 16px 36px ${theme.palette.primary.dark}2E`, borderColor: 'primary.main',
@@ -144,39 +144,77 @@ export default function Cart() {
                 <CloseIcon fontSize="small" />
               </IconButton>
 
-              <Typography sx={{ fontSize: 22, fontWeight: 600, color: 'text.primary', pe: 5 }}>{item.productName}</Typography>
-              {item.description && (
-                <Typography sx={{ fontSize: 14, color: 'text.secondary', mt: 0.5 }}>{item.description}</Typography>
-              )}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.5, sm: 2.5 }, flexWrap: { xs: 'wrap', sm: 'nowrap' } }}>
+                <Box
+                  component="img"
+                  src={item.productImage}
+                  alt={item.productName}
+                  sx={{
+                    width: { xs: 72, sm: 95 }, height: { xs: 72, sm: 95 }, borderRadius: 3, objectFit: 'cover',
+                    flexShrink: 0, bgcolor: 'background.default', border: '1px solid', borderColor: 'divider',
+                  }}
+                />
 
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mt: 3 }}>
-                <Box sx={{
-                  display: 'inline-flex', alignItems: 'center', justifyContent: 'space-between', width: 130, height: 40, px: 1, border: '1px solid', borderColor: 'divider', borderRadius: 99,
-                  bgcolor: 'background.paper', transition: 'border-color .25s ease, box-shadow .25s ease',
-                  '&:hover': {
-                    borderColor: 'primary.dark', boxShadow: `0 0 0 3px ${theme.palette.primary.dark}1F`,
-                  },
-                }}
-                >
-                  <IconButton
-                    size="small"
-                    disabled={updateItemPending || item.count <= 1}
-                    onClick={() => handleUpdateQty(item.productId, '-')}
-                    sx={{ ml: 0.5, transition: 'all .2s ease', '&:hover': { bgcolor: 'primary.dark', color: 'primary.contrastText', transform: 'scale(1.1)' }, }} >
-                    <RemoveIcon sx={{ fontSize: 16 }} />
-                  </IconButton>
-                  <Typography sx={{ fontSize: 15, fontWeight: 700, textAlign: 'center', flex: 1 }}> {item.count} </Typography>
+                <Box sx={{ flex: 1, minWidth: 160 }}>
+                  <Typography sx={{ fontSize: 22, fontWeight: 600, color: 'text.primary', pe: 5 }}>
+                    {item.productName}
+                  </Typography>
+                  {item.description && (
+                    <Typography sx={{ fontSize: 14, color: 'text.secondary', mt: 0.5 }}>
+                      {item.description}
+                    </Typography>
+                  )}
 
-                  <IconButton
-                    size="small"
-                    disabled={updateItemPending}
-                    onClick={() => handleUpdateQty(item.productId, '+')}
-                    sx={{ mr: 0.5, transition: 'all .2s ease', '&:hover': { bgcolor: 'primary.dark', color: 'primary.contrastText', transform: 'scale(1.1)' }, }} >
-                    <AddIcon sx={{ fontSize: 16 }} />
-                  </IconButton>
+                  <Box sx={{
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'space-between', width: 130, height: 40, px: 1, border: '1px solid', borderColor: 'divider', borderRadius: 99,
+                    bgcolor: 'background.paper', mt: 2, transition: 'border-color .25s ease, box-shadow .25s ease',
+                    '&:hover': {
+                      borderColor: 'primary.dark', boxShadow: `0 0 0 3px ${theme.palette.primary.dark}1F`,
+                    },
+                  }}
+                  >
+                    <IconButton
+                      size="small"
+                      disabled={updateItemPending || item.count <= 1}
+                      onClick={() => handleUpdateQty(item.productId, '-')}
+                      sx={{ ml: 0.5, transition: 'all .2s ease', '&:hover': { bgcolor: 'primary.dark', color: 'primary.contrastText', transform: 'scale(1.1)' }, }} >
+                      <RemoveIcon sx={{ fontSize: 16 }} />
+                    </IconButton>
+                    <Typography sx={{ fontSize: 15, fontWeight: 700, textAlign: 'center', flex: 1 }}> {item.count} </Typography>
+
+                    <IconButton
+                      size="small"
+                      disabled={updateItemPending}
+                      onClick={() => handleUpdateQty(item.productId, '+')}
+                      sx={{ mr: 0.5, transition: 'all .2s ease', '&:hover': { bgcolor: 'primary.dark', color: 'primary.contrastText', transform: 'scale(1.1)' }, }} >
+                      <AddIcon sx={{ fontSize: 16 }} />
+                    </IconButton>
+                  </Box>
                 </Box>
 
-                <Typography sx={{ fontSize: 22, fontWeight: 600, color: 'primary.dark' }}>{money(item.price * item.count)}</Typography>
+                <Box sx={{ textAlign: 'right', flexShrink: 0, mt: { xs: 0, sm: 0.5 }, ml: { xs: 'auto', sm: 0 } }}>
+                  {item.discount > 0 && (
+                    <Box
+                      sx={{
+                        display: 'inline-block', bgcolor: `${theme.palette.info.main}58`, color:'primary.dark',
+                        fontSize: 12, fontWeight: 600, px: 1.5, py: 0.5, borderRadius: 99, mb: 1,
+                      }}
+                    >
+                      {item.discount}% {t('OFF')}
+                    </Box>
+                  )}
+
+                  <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+                    {item.discount > 0 && (
+                      <Typography sx={{ fontSize: 13, color: 'text.secondary', textDecoration: 'line-through' }}>
+                        {money(item.price * item.count)}
+                      </Typography>
+                    )}
+                    <Typography sx={{ fontSize: 20, fontWeight: 600, color: 'primary.dark' }}>
+                      {money(item.finalPrice ?? item.totalPrice ?? item.price * item.count)}
+                    </Typography>
+                  </Box>
+                </Box>
               </Box>
             </Box>
           ))}
