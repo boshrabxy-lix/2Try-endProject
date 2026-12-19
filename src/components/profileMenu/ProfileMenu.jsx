@@ -1,12 +1,7 @@
 import { React, useState } from 'react';
-import Box from '@mui/material/Box';
-import Avatar from '@mui/material/Avatar';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
+import { Box, useTheme, Avatar, Menu, MenuItem, Divider, Tooltip } from '@mui/material';
 import ListItemIcon from '@mui/material/ListItemIcon';
-import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
 import PersonAdd from '@mui/icons-material/PersonAdd';
 import Settings from '@mui/icons-material/Settings';
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
@@ -22,6 +17,9 @@ import Swal from 'sweetalert2';
 
 export default function ProfileMenu() {
     const navigate = useNavigate();
+    const theme = useTheme();
+    const { palette } = theme;
+    const mode = palette.mode;
     const token = useAuthStore((state) => state.token);
     const logout = useAuthStore((state) => state.logout);
     const { t } = useTranslation();
@@ -37,9 +35,9 @@ export default function ProfileMenu() {
         logout();
         Swal.fire({
             icon: 'success',
-            title: 'You have been successfully logged out.',
-            text: 'You have been successfully logged out.',
-            confirmButtonText: 'Okay'
+            title: t('You have been successfully logged out.'),
+            text: t('You have been successfully logged out.'),
+            confirmButtonText: t('Okay')
         })
         navigate("/auth/");
     };
@@ -49,7 +47,7 @@ export default function ProfileMenu() {
             <Box sx={{ display: 'flex', alignItems: 'center', textAlign: 'center' }}>
                 <Tooltip title="Account settings">
                     <IconButton
-                        onClick={handleClick}             
+                        onClick={handleClick}
                         aria-controls={open ? 'account-menu' : undefined}
                         aria-haspopup="true"
                         aria-expanded={open}
@@ -96,10 +94,13 @@ export default function ProfileMenu() {
                 transformOrigin={{ horizontal: 'right', vertical: 'top' }}
                 anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
             >
-                <MenuItem onClick={handleClose} sx={{ "&:hover": { color: "primary.dark" } }} >
-                    <Avatar sx={{ mx: 2,  backgroundColor: "primary.dark" }} />
-                    <Link to={"/profile"} underline="none" 
-                        component={RouterLink} sx={{ mx: 1,color: "primary.dark" ,}}>{t('Profile')}</Link>
+
+                <MenuItem onClick={handleClose} sx={{ "&:hover": { color: mode === 'light' ? palette.primary.dark : palette.primary.main, } }} >
+                    <Link to={"/profile"} underline="none"
+                        component={RouterLink} sx={{ mx: 1, color: mode === 'light' ? palette.primary.dark : palette.primary.main, display: 'flex', gap: 1, justifyContent: 'space-between',alignItems:'center' }}>
+                        <Avatar sx={{ mx: 2, backgroundColor: mode === 'light' ? palette.primary.dark : palette.primary.main, }} />
+                        {t('Profile')}
+                    </Link>
                 </MenuItem>
 
                 <Divider />
@@ -115,11 +116,11 @@ export default function ProfileMenu() {
                                 onClick={handleLogout}
                                 underline="none"
                                 sx={{
-                                       color: "primary.dark" ,
+                                    color: mode === 'light' ? palette.primary.dark : palette.primary.main,
                                     display: { xs: "none", sm: "flex" },
                                     fontWeight: 500,
                                     fontSize: "0.9rem",
-                                    "&:hover": { color: "primary.main" },
+                                    "&:hover": { color: mode === 'light' ? palette.secondary.dark : palette.secondary.main, },
                                 }}
                             >
                                 {t('Logout')}
@@ -137,11 +138,11 @@ export default function ProfileMenu() {
                                 component={RouterLink}
                                 underline="none"
                                 sx={{
-                                       color: "primary.dark" ,
+                                    color: mode === 'light' ? palette.primary.dark : palette.primary.main,
                                     display: { xs: "none", sm: "flex" },
                                     fontWeight: 500,
                                     fontSize: "0.9rem",
-                                    "&:hover": { color: "primary.main" },
+                                    "&:hover": { color: mode === 'light' ? palette.secondary.dark : palette.secondary.main, },
                                 }}
                             >
                                 {t('Login')}
@@ -158,11 +159,11 @@ export default function ProfileMenu() {
                                 component={RouterLink}
                                 underline="none"
                                 sx={{
-                                       color: "primary.dark" ,
+                                    color: mode === 'light' ? palette.primary.dark : palette.primary.main,
                                     display: { xs: "none", sm: "flex" },
                                     fontWeight: 500,
                                     fontSize: "0.9rem",
-                                    "&:hover": { color: "primary.main" },
+                                    "&:hover": { color: mode === 'light' ? palette.secondary.dark : palette.secondary.main, },
                                 }}
                             >
                                 {t('Register')}
@@ -182,11 +183,11 @@ export default function ProfileMenu() {
                         component={RouterLink}
                         underline="none"
                         sx={{
-                            color: "primary.dark" ,
+                            color: mode === 'light' ? palette.primary.dark : palette.primary.main,
                             display: { xs: "none", sm: "flex" },
                             fontWeight: 500,
                             fontSize: "0.9rem",
-                            "&:hover": { color: "primary.main" },
+                            "&:hover": { color: mode === 'light' ? palette.secondary.dark : palette.secondary.main, },
                         }}
                     >
                         {t('Add another account')}
@@ -202,11 +203,11 @@ export default function ProfileMenu() {
                         component={RouterLink}
                         underline="none"
                         sx={{
-                               color: "primary.dark" ,
+                            color: mode === 'light' ? palette.primary.dark : palette.primary.main,
                             display: { xs: "none", sm: "flex" },
                             fontWeight: 500,
                             fontSize: "0.9rem",
-                            "&:hover": { color: "primary.main" },
+                            "&:hover": { color: mode === 'light' ? palette.secondary.dark : palette.secondary.main, },
                         }}
                     >
                         {t('Settings')}

@@ -1,5 +1,5 @@
 import React from 'react'
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
 import useProfil from '../../hooks/useProfil';
@@ -11,7 +11,9 @@ export default function ProfileDetails() {
   const { t } = useTranslation();
   const { data, isError, isLoading, error } = useProfil();
   console.log(data);
-
+  const theme = useTheme();
+  const { palette } = theme;
+  const mode = palette.mode;
   if (isLoading) return <Loader />
 
   let total = 0;
@@ -39,7 +41,7 @@ export default function ProfileDetails() {
               <Typography sx={{ fontSize: 13, mb: 0.5, color: "text.secondary" }}>
                 {t('Active Orders')}
               </Typography>
-              <Typography sx={{ fontSize: 22, fontWeight: 700, color: 'primary.dark' }}>
+              <Typography sx={{ fontSize: 22, fontWeight: 700, color: mode === 'light' ? palette.info.dark: palette.info.main, }}>
                 {data.orders.length} {t('Orders')}
               </Typography>
             </Box>
@@ -53,7 +55,7 @@ export default function ProfileDetails() {
               <Typography sx={{ fontSize: 13, mb: 0.5, color: "text.secondary" }}>
                 {t('Total Spent')}
               </Typography>
-              <Typography sx={{ fontSize: 22, fontWeight: 700, color: 'primary.dark' }}>
+              <Typography sx={{ fontSize: 22, fontWeight: 700, color: mode === 'light' ? palette.primary.dark : palette.primary.main, }}>
                 {total.toFixed(2)}$
               </Typography>
             </Box>
@@ -67,7 +69,7 @@ export default function ProfileDetails() {
               <Typography sx={{ fontSize: 13, mb: 0.5, color: "text.secondary" }}>
                 {t('Store Credits')}
               </Typography>
-              <Typography sx={{ fontSize: 22, fontWeight: 700, color: "secondary.dark" }}>
+              <Typography sx={{ fontSize: 22, fontWeight: 700, color: mode === 'light' ? palette.secondary.dark : palette.secondary.main,}}>
                 {t('170 pts')}
               </Typography>
             </Box>

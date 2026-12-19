@@ -1,8 +1,6 @@
 import React, { useState } from 'react'
 import { Box, Link, Typography, Avatar, Badge, IconButton, List, ListItemButton, ListItemIcon, ListItemText, Divider, } from "@mui/material";
-import { useTheme } from "@mui/material/styles";
 import EditIcon from "@mui/icons-material/Edit";
-import GridViewOutlinedIcon from "@mui/icons-material/GridViewOutlined";
 import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
@@ -28,7 +26,7 @@ export default function ProfileSlider() {
     const logout = useAuthStore((state) => state.logout);
     const handleLogout = () => {
         logout();
-        navigate("/login");
+        navigate("/auth/");
     };
 
     if (isLoading) return <Loader />
