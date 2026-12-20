@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Box, Container, Grid, Stack, Typography, TextField, InputAdornment, IconButton, Paper, } from '@mui/material';
+import { Box, Container, Grid, Stack, Typography, TextField, InputAdornment, IconButton, Paper, useTheme } from '@mui/material';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import MyLocationRoundedIcon from '@mui/icons-material/MyLocationRounded';
 import AccessTimeRoundedIcon from '@mui/icons-material/AccessTimeRounded';
@@ -8,6 +8,8 @@ import AccessTimeRoundedIcon from '@mui/icons-material/AccessTimeRounded';
 
 export default function GlobalBoutiques() {
     const { t } = useTranslation();
+    const theme = useTheme();
+    const mode = theme.palette.mode;
     const [query, setQuery] = useState('');
     const imageURL = 'https://lh3.googleusercontent.com/aida-public/AB6AXuDl2FcszMuwbjytifUvpP5ueca0uMYslwh7k4ujy-zLAyTlKCONE6Wf1n1vY3HCouWLz1kU2B6o31Hyn2Nya_lnAN-3dZ8OFZr2huHt6Npgy6l5IHDSAJ8nBR9JFKviSW8NSRQvfJ5MiUBlYhAxa5cO1sW4ca5MM9H8-GbCprCqedb-xQTdcPvEhJ-JTn7VNuOmf8oJ9dYQk4jWimtJo05Mq40LC92JshFew52sgvzXPQNez-oqQCjHKtfcwVljMZMD_1YYobPDbA';
     const boutiques = [
@@ -34,13 +36,13 @@ export default function GlobalBoutiques() {
                     <Grid item size={{ xs: 12, md: 4 }}>
                         <Stack spacing={3}>
                             <Box >
-                                <Typography variant="overline" sx={{ color: 'primary.dark', fontWeight: 600, letterSpacing: 2 }} >
+                                <Typography variant="overline" sx={{ color: mode === "light" ? "primary.dark" : "info.main", fontWeight: 600, letterSpacing: 2 }} >
                                     {t('Our Presence')}
                                 </Typography>
 
                                 <Typography
                                     variant="h3"
-                                    sx={{ fontWeight: 600, color: 'primary.dark', fontSize: { xs: '1.5rem', md: '2.5rem' }, mb: 2, }}
+                                    sx={{ fontWeight: 600, color: mode === "light" ? "primary.dark" : "info.main", fontSize: { xs: '1.5rem', md: '2.5rem' }, mb: 2, }}
                                 >
                                     {t('Global Boutiques')}
                                 </Typography>
@@ -66,7 +68,7 @@ export default function GlobalBoutiques() {
                                             }}
                                         >
                                             <Stack spacing={1}>
-                                                <Typography variant="subtitle1" sx={{ fontWeight: 500, color: 'primary.dark' }}>
+                                                <Typography variant="subtitle1" sx={{ fontWeight: 500, color:  mode === "light" ? "primary.dark" : "info.main"}}>
                                                     {b.name}
                                                 </Typography>
                                                 <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -111,7 +113,7 @@ export default function GlobalBoutiques() {
                                 }}
                                 aria-label={t('Use my location')}
                             >
-                                <MyLocationRoundedIcon sx={{ color: 'primary.dark' }} />
+                                <MyLocationRoundedIcon sx={{ color: mode === "light" ? "primary.dark" : "info.main"}} />
                             </IconButton>
                             <TextField
                                 size="small"

@@ -66,7 +66,7 @@ export default function ContactSection() {
         },
         {
             id: 'panel3', question: t('Our Sustainability Pledge'),
-            answer:  t('Every piece is crafted using 100% ethically sourced gemstones and recycled precious metals in accordance with international sustainability standards.'),
+            answer: t('Every piece is crafted using 100% ethically sourced gemstones and recycled precious metals in accordance with international sustainability standards.'),
         },
     ];
 
@@ -84,7 +84,10 @@ export default function ContactSection() {
                                 flexDirection: 'column', justifyContent: 'center', border: '1px solid', borderColor: 'background.paper',
                             }}
                         >
-                            <Typography variant="h4" sx={{ fontWeight: 600, color: 'primary.dark', mb: 4, fontSize: { xs: '1.75rem', md: '2rem' }, }} > {t('Send a Request')} </Typography>
+                            <Typography variant="h4" sx={{
+                                fontWeight: 600, color: mode === "light" ? "primary.dark" : "primary.main",
+                                mb: 4, fontSize: { xs: '1.75rem', md: '2rem' },
+                            }} > {t('Send a Request')} </Typography>
 
                             <Grid container spacing={2.5}>
                                 <Grid size={{ xs: 12, md: 6 }}>
@@ -168,7 +171,7 @@ export default function ContactSection() {
                     <Grid size={{ xs: 12, md: 5 }}>
                         <Stack spacing={3} sx={{ height: '100%' }}>
                             <Paper elevation={0} sx={{ p: { xs: 3, sm: 4 }, borderRadius: 5, backgroundColor: 'background.default', border: '1px solid', borderColor: 'background.default', }} >
-                                <Typography variant="h5" sx={{ fontWeight: 600, color: 'primary.dark', mb: 2.5 }} > {t('Common Inquiries')} </Typography>
+                                <Typography variant="h5" sx={{ fontWeight: 600, color: mode === "light" ? "primary.dark" : "primary.main", mb: 2.5 }} > {t('Common Inquiries')} </Typography>
                                 <Box>
                                     {commonInquiries.map((item, index) => (
                                         <Accordion

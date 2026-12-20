@@ -1,6 +1,5 @@
 import React from 'react'
-import { useState } from 'react';
-import { Box, Container, Typography, } from '@mui/material';
+import { Box, Container, Typography, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import ContactSection from '../../components/contactSection/ContactSection';
 import GlobalBoutiques from '../../components/globalBoutiques/GlobalBoutiques';
@@ -10,7 +9,8 @@ import ServiceLevelCommitments from '../../components/serviceLevelCommitments/Se
 
 export default function ContactSupport() {
   const { t } = useTranslation();
-
+  const theme = useTheme();
+  const mode = theme.palette.mode;
   return (
     <>
       <Box component="section" sx={{ backgroundColor: "background.paper", }}>
@@ -22,7 +22,7 @@ export default function ContactSupport() {
             }}
             >
               <Typography variant='h2' component="h1" sx={{
-                color: 'primary.dark', fontWeight: 700,
+                color: mode === "light" ? "primary.dark" : "primary.main", fontWeight: 700,
                 fontSize: { xs: '1.9rem', sm: '2.3rem', md: '3.5rem' }, lineHeight: 1.15, mb: 2,
               }}
               >
@@ -40,9 +40,9 @@ export default function ContactSupport() {
 
         <GlobalBoutiques />
         <DirectLinesSection />
-         <ServiceLevelCommitments />
+        <ServiceLevelCommitments />
         <ConfidentialAtelierPortal />
-       
+
       </Box>
     </>
   )

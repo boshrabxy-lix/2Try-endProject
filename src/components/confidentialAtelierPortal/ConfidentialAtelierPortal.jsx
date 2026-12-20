@@ -14,11 +14,12 @@ export default function ConfidentialAtelierPortal() {
     const mode = theme.palette.mode;
 
     return (
-        <Box component='section' sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', py: { xs: 3, sm: 4 }, bgcolor: 'background.default', }} >
+        <Box component='section' sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', py: { xs: 3, sm: 4, md: 12 }, bgcolor: 'background.paper', }} >
             <Paper
                 elevation={0}
                 sx={{
                     width: '100%', textAlign: 'center', maxWidth: 1080,
+                    bgcolor: mode === 'light' ? "#feffff53" : '#2a2a2a',
                     borderRadius: { xs: 5, sm: 7, md: 8 },
                     px: { xs: 3, sm: 6, md: 10 }, py: { xs: 5, sm: 7, md: 9 },
                     boxShadow: mode === 'light' ? '0 28px 70px rgba(15, 23, 42, 0.09)' : '0 28px 70px rgba(0, 0, 0, 0.45)',
@@ -26,12 +27,12 @@ export default function ConfidentialAtelierPortal() {
             >
                 <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: "center", gap: { xs: 3, sm: 3 } }}>
                     <Chip
-                        icon={<LockOutlinedIcon color="mode === 'light' ? 'primary.dark' : 'primary.main'" sx={{ fontSize: 16, }} />}
-                        label={t('Exclusive Client Sanctuary')}
-                        sx={{
-                            px: 1, display: 'flex', py: 2.2, Width: '360', borderRadius: 360, fontWeight: 500,
-                            alignItems: 'center', fontSize: { xs: '0.8rem', sm: '0.875rem' }, color: 'primary.dark', bgcolor: '#00607325',
-                        }}
+                        icon={<LockOutlinedIcon color={mode === 'light' ? 'primary.dark' : 'primary.main'}  sx={{ fontSize: 16, }} />}
+                    label={t('Exclusive Client Sanctuary')}
+                    sx={{
+                        px: 1, display: 'flex', py: 2.2, Width: '360', borderRadius: 360, fontWeight: 500,
+                        alignItems: 'center', fontSize: { xs: '0.8rem', sm: '0.875rem' }, color: mode === 'light' ? 'primary.dark' : 'primary.main', bgcolor: '#00607325',
+                    }}
                     />
                     <Typography
                         variant="h4"

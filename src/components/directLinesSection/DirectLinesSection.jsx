@@ -56,13 +56,13 @@ export default function DirectLinesSection() {
                 <Box sx={{ textAlign: 'center', mb: { xs: 4, md: 6 } }}>
                     <Typography
                         variant="overline"
-                        sx={{ display: 'block', color: 'primary.dark', fontWeight: 700, letterSpacing: 2, mb: 1, fontSize: { xs: '.5rem', sm: '.8rem', md: '1rem' }, }}
+                        sx={{ display: 'block', color: mode === "light" ? "primary.dark" : "primary.main", fontWeight: 700, letterSpacing: 2, mb: 1, fontSize: { xs: '.5rem', sm: '.8rem', md: '1rem' }, }}
                     >
                         {t('Bespoke Accessibility')}
                     </Typography>
 
                     <Typography
-                        variant="h3" sx={{ color: 'primary.dark', fontWeight: 700, fontSize: { xs: '1.7rem', sm: '2.2rem', md: '3rem' }, mb: 2, }} >
+                        variant="h3" sx={{ color:  mode === "light" ? "primary.dark" : "primary.main", fontWeight: 700, fontSize: { xs: '1.7rem', sm: '2.2rem', md: '3rem' }, mb: 2, }} >
                         {t('Direct Lines to the Maison')}
                     </Typography>
 
@@ -79,7 +79,8 @@ export default function DirectLinesSection() {
                                 elevation={0}
                                 sx={{
                                     height: '100%', display: 'flex', flexDirection: 'column',
-                                    p: { xs: 3, md: 4 }, borderRadius: 3, bgcolor: '#fff',
+                                    bgcolor: mode=='light' ? 'background.paper' : 'background.default',
+                                    p: { xs: 3, md: 4 }, borderRadius: 3,
                                     cursor: 'pointer',
                                     transition: 'transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
                                     '&:hover': {
