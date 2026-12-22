@@ -2,6 +2,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next';
 import { Box, Button, Container, Typography, useTheme } from '@mui/material';
 import LegacyOfLight from '../../components/legacyOfLight/LegacyOfLight';
+import InnerCircle from '../../components/innerCircle/InnerCircle';
 
 export default function JournalAbout() {
   const { t } = useTranslation();
@@ -70,7 +71,7 @@ export default function JournalAbout() {
           </Box>
         </Container>
         <LegacyOfLight />
-
+        <InnerCircle />
       </Box>
     </>
   )
